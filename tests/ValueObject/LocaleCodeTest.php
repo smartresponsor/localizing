@@ -28,6 +28,9 @@ final class LocaleCodeTest extends TestCase
         yield 'regional hyphen' => ['en-US', 'en-US', 'en'];
         yield 'regional underscore' => ['en_US', 'en-US', 'en'];
         yield 'trimmed' => ['  fr  ', 'fr', 'fr'];
+        yield 'three letter' => ['fil', 'fil', 'fil'];
+        yield 'three letter regional' => ['fil-PH', 'fil-PH', 'fil'];
+        yield 'three letter underscore' => ['fil_PH', 'fil-PH', 'fil'];
     }
 
     #[DataProvider('invalidCodes')]
