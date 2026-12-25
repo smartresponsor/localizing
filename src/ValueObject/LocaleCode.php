@@ -27,7 +27,9 @@ final readonly class LocaleCode implements \Stringable
 
     public function language(): string
     {
-        return strtolower(substr($this->value, 0, 2));
+        $separator = strpos($this->value, '-');
+
+        return strtolower(false === $separator ? $this->value : substr($this->value, 0, $separator));
     }
 
     public function __toString(): string
